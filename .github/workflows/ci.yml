@@ -226,9 +226,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Installs the ShellCheck version pinned in mise.toml and verified by mise.lock.
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          install_args: --locked shellcheck
       - name: shellcheck
         run: |
-          sudo apt-get update -y && sudo apt-get install -y shellcheck
           # severity=error: only fail on actual bugs, not style nits
           shellcheck --severity=error \
             plugins/adversarial-review/bin/adversarial-review \
