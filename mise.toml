@@ -1,0 +1,6 @@
+# Node.js for local plugin development and ShellCheck for local lint and CI.
+# Renovate bumps the pins and mise.lock, which holds the download checksums.
+# After a hand edit, run `mise lock --platform linux-x64,macos-arm64`.
+[tools]
+node = "24.23.0"
+shellcheck = "0.12.0"

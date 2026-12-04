@@ -153,7 +153,8 @@ Conventions:
 - **Tests live in `tests/run-tests.sh`.** Run them before shipping:
 
   ```bash
-  tests/run-tests.sh     # a few seconds, non-zero exit on failure
+  mise install --locked node shellcheck
+  mise exec node -- tests/run-tests.sh     # a few seconds, non-zero exit on failure
   ```
 
   They are hermetic: `tests/bin/codex` and `tests/bin/claude` shadow the real CLIs
@@ -282,11 +283,8 @@ make "which tag is the release" unanswerable. release-please owns tagging.
 
 ### Dependencies
 
-There is nothing to update but the GitHub Actions pins: no `package.json`, no
-lockfile, no vendored code, and the runtime is Node standard library only.
-`.github/dependabot.yml` therefore configures the `github-actions` ecosystem and
-nothing else, grouped into one weekly PR with a `ci` prefix so the bot's own
-subjects stay conventional.
+Renovate updates GitHub Actions and the tool versions in `mise.toml` and
+`mise.lock`. The plugin uses the Node standard library.
 
 ## Gotcha: a global `lib/` gitignore
 
